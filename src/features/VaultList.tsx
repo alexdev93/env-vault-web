@@ -47,6 +47,8 @@ interface Props {
   onOpen: (id: string) => void;
   onCopy: (id: string) => void;
   onNew: () => void;
+  /** Bulk-add from a .env file (into this project, on a project page). */
+  onImport: () => void;
   onNewProject: () => void;
   searchRef: RefObject<HTMLInputElement | null>;
   /** Project section tabs, shown under the heading on a project page. */
@@ -84,6 +86,7 @@ export function VaultList(p: Props) {
           )}
         </div>
         <Button className="hide-phone" onClick={p.onNewProject}>New project</Button>
+        <Button className="hide-phone" trailing={<Icon name="upload" size={15} />} onClick={p.onImport}>Import .env</Button>
         <Button variant="primary" className="new-btn" trailing={<Icon name="plus" size={15} />} onClick={p.onNew}>
           New variable
         </Button>
@@ -173,7 +176,7 @@ export function VaultList(p: Props) {
         ) : p.project && p.project.keys.length === 0 && !p.query ? (
           <EmptyState
             title={<><span className="mono">{p.project.name}</span> has no variables yet.</>}
-            actions={<Button variant="primary" onClick={p.onNew}>Add its first variable</Button>}
+            actions={<><Button variant="primary" onClick={p.onNew}>Add its first variable</Button><Button onClick={p.onImport}>Import a .env file</Button></>}
           >
             Add the environment variables it needs, like DATABASE_URL or API keys. They’re its own: other projects can use the same keys with
             different values. Every run gets them, and each branch can override any of them.

@@ -186,6 +186,23 @@ export const owners = {
   item: (id: string) => `item:${id}`,
 };
 
+/** What a bulk .env import did, or (dry_run) would do, with each key. */
+export type ImportStatus = "new" | "changed" | "unchanged" | "skipped";
+export type ImportExisting = "skip" | "overwrite";
+
+export interface ImportResult {
+  ok: true;
+  dry_run: boolean;
+  project: string | null;
+  existing: ImportExisting;
+  imported: number;
+  counts: Record<ImportStatus, number>;
+  results: { key: string; line: number; status: ImportStatus }[];
+  /** Lines that were not imported, and why. */
+  errors: { line: number; key?: string; message: string }[];
+  warnings: { line: number; key: string; message: string }[];
+}
+
 export class UnauthorizedError extends Error {
   constructor() {
     super("unauthorized");
@@ -222,6 +239,9 @@ export const api = {
   updateVar: (id: string, changes: { key?: string; value?: string; notes?: string; project_id?: string | null }) =>
     send<{ ok: true; id: string; key: string }>("PATCH", varPath(id), changes),
   deleteVar: (id: string) => send("DELETE", varPath(id)),
+  /** Bulk import from .env text into a project (null: personal). dryRun previews without saving. */
+  importEnv: (envText: string, projectId: string | null, existing: ImportExisting, dryRun: boolean) =>
+    send<ImportResult>("POST", "/api/vars/import", { env: envText, project_id: projectId, existing, dry_run: dryRun }),
 
   listProjects: () => request<Project[]>("/api/projects"),
   getProject: (ref: string) => request<ProjectDetail>(`/api/projects/${enc(ref)}`),

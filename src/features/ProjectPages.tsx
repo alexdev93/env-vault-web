@@ -90,6 +90,8 @@ interface OverviewProps {
   onDelete: () => void;
   onChanged: () => Promise<void>;
   onNewVar: () => void;
+  /** Bulk-add this project's variables from a .env file. */
+  onImport: () => void;
   onOpenVar: (key: string) => void;
   onOpenItem: (id: string) => void;
   onNewItem: () => void;
@@ -107,7 +109,7 @@ export function ProjectOverview(p: OverviewProps) {
 
   const steps = [
     { done: !!(project.description || project.stack), label: "Say what it is and what it’s built with", action: <Button size="sm" onClick={p.onEdit}>Describe it</Button> },
-    { done: project.keys.length > 0, label: "Add its variables", action: <Button size="sm" onClick={p.onNewVar}>New variable</Button> },
+    { done: project.keys.length > 0, label: "Add its variables", action: <span className="tag-row"><Button size="sm" onClick={p.onImport}>Import .env</Button><Button size="sm" onClick={p.onNewVar}>New variable</Button></span> },
     { done: project.services.length > 0, label: "Record where it lives: database, hosting…", action: <Button size="sm" onClick={() => setDialog({ kind: "service", editing: null })}>Add service</Button> },
     { done: !!(project.site_url || project.repo_url), label: "Add the live site or repository", action: <Button size="sm" onClick={p.onEdit}>Add links</Button> },
     { done: project.branches.length > 0, label: "Optional: branches with their own values", action: <Button size="sm" onClick={() => p.onTab("branches")}>Branches</Button> },

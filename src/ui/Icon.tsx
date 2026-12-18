@@ -7,6 +7,7 @@ const PATHS = {
   edit: <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />,
   trash: <><path d="M3 6h18" /><path d="M19 6v15H5V6m3 0V3h8v3" /><line x1="10" y1="11" x2="10" y2="17" /><line x1="14" y1="11" x2="14" y2="17" /></>,
   plus: <path d="M5 12h14M12 5v14" />,
+  upload: <><path d="M3 15v6h18v-6" /><polyline points="7 9 12 4 17 9" /><line x1="12" y1="4" x2="12" y2="16" /></>,
   search: <><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></>,
   lock: <><rect width="18" height="11" x="3" y="11" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></>,
   logOut: <><path d="M9 21H3V3h6" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" /></>,

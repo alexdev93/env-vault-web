@@ -4,6 +4,7 @@ import { DESKTOP, PHONE, useMediaQuery, WIDE } from "./lib/useMediaQuery";
 import { BottomNav } from "./features/BottomNav";
 import { ActivityPage, ProjectHeartbeat } from "./features/ActivityPage";
 import { BranchSwitch, BranchVarsView } from "./features/BranchView";
+import { ImportEnvDialog } from "./features/ImportEnvDialog";
 import { ItemDialog, ITEM_LABELS } from "./features/ItemDialog";
 import { ItemDetailDialog, ItemsPage } from "./features/ItemsPage";
 import { CommandPalette, type Command } from "./features/CommandPalette";
@@ -26,6 +27,7 @@ import { useToast } from "./ui/Toast";
 type Status = "booting" | "locked" | "app";
 type Modal =
   | { kind: "var"; editing: Var | null }
+  | { kind: "import" }
   | { kind: "project"; editing: Project | null }
   | { kind: "deleteProject"; project: Project }
   | { kind: "usage" }
@@ -194,6 +196,7 @@ export function App() {
   const actions = useMemo<Command[]>(
     () => [
       { id: "new-var", group: "Actions", code: "NEW", label: "New variable", hint: "N", run: () => setModal({ kind: "var", editing: null }) },
+      { id: "import-env", group: "Actions", code: "NEW", label: "Import variables from .env", run: () => setModal({ kind: "import" }) },
       { id: "new-proj", group: "Actions", code: "NEW", label: "New project", run: () => setModal({ kind: "project", editing: null }) },
       { id: "new-login", group: "Actions", code: "NEW", label: "New login", run: () => newItem("login") },
       { id: "new-note", group: "Actions", code: "NEW", label: "New secure note", run: () => newItem("note") },
@@ -352,6 +355,7 @@ export function App() {
             onDelete={() => setModal({ kind: "deleteProject", project })}
             onChanged={refreshAll}
             onNewVar={() => setModal({ kind: "var", editing: null })}
+            onImport={() => setModal({ kind: "import" })}
             onOpenVar={openProjectVar}
             onOpenItem={(id) => setModal({ kind: "itemDetail", id })}
             onNewItem={() => newItem("login", project.id)}
@@ -400,6 +404,7 @@ export function App() {
             onOpen={openVar}
             onCopy={copyVar}
             onNew={() => setModal({ kind: "var", editing: null })}
+            onImport={() => setModal({ kind: "import" })}
             onNewProject={() => setModal({ kind: "project", editing: null })}
             searchRef={searchRef}
             tabs={projectTabs}
@@ -438,6 +443,14 @@ export function App() {
             await refreshAll();
             setSelectedId(id);
           }}
+        />
+      )}
+      {modal?.kind === "import" && (
+        <ImportEnvDialog
+          projects={projects}
+          defaultProject={project?.name ?? null}
+          onClose={closeModal}
+          onImported={refreshAll}
         />
       )}
       {modal?.kind === "project" && (
